@@ -42,31 +42,27 @@ The SSD supports PCIe 4.0 x4. Actual operating speed depends on the NAS interfac
 - NFS-based Linux storage integration
 - Separation of compute and persistent data
 
-### Storage Design Considerations
+### Storage Allocation
 
-- Centralized storage management
-- Separation of compute and storage resources
-- Multi-gigabit network connectivity
-- Solid-state storage
-- Storage expansion capabilities
-- Network-dependent service availability
+| Storage Device | Capacity | Purpose |
+| --- | --- | --- |
+| Proxmox SATA SSD | 120 GB | Hypervisor and virtual workloads |
+| WD_BLACK SN7100 NVMe | 1 TB | Software and application installations |
+| NAS SSD | 4 TB | Persistent data, media and infrastructure backups |
 
-### Storage Pool Configuration
+### Storage Design
 
-Storage pool configuration, filesystem, redundancy, usable capacity, and NVMe allocation are pending verification.
+Software installations and persistent data are maintained on separate storage devices to simplify data management, application maintenance, and workload recovery.
+
+NFS provides network-based access to centralized storage for dependent infrastructure services.
+
+RAID redundancy is not currently implemented.
 
 ### Availability Considerations
 
-The NAS represents a shared storage dependency for infrastructure workloads.
+- Individual storage device failure may result in data loss.
+- Network connectivity is required for NFS-dependent workloads.
+- Scheduled backups provide workload recovery capabilities.
+- Additional independent backup protection is planned.
 
-Network interruptions or storage unavailability can affect dependent services.
 
-Service dependency management and automated recovery mechanisms are implemented for affected media workloads.
-
-### Planned Improvements
-
-- Validate storage redundancy
-- Expand backup coverage
-- Implement additional off-device backups
-- Establish storage performance monitoring
-- Perform documented backup restoration tests
