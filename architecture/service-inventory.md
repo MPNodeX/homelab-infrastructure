@@ -19,26 +19,72 @@ machines and Linux containers.
 The infrastructure utilizes KVM-based virtual machines
 and LXC-based operating system virtualization.
 
+### Virtualization Host Capacity
+
+| Resource | Specification |
+| --- | --- |
+| Processor | Intel Core i5-8500 |
+| Physical CPU Cores | 6 |
+| Logical CPU Threads | 6 |
+| Installed Memory | 16 GiB |
+| Local Storage | 120 GB SATA SSD |
+| Storage Backend | ZFS |
+| Network Controller | Intel I219-LM |
+
 ## Virtual Machine Inventory
 
-| Workload | Allocated Memory | Boot Disk | Purpose |
-| --- | --- | --- | --- |
-| Web Services | 3 GiB | 20 GiB | Reverse proxy and service dashboard |
-| NetBird Gateway | 2 GiB | 12 GiB | Secure remote network access |
-| Media Server | 4 GiB | 30 GiB | Containerized media applications |
-| Total | 9 GiB | 62 GiB | Virtual machine allocation |
+| Workload | vCPU | Memory | Boot Disk | Purpose |
+| --- | --- | --- | --- | --- |
+| Web Services | 2 | 3 GiB | 20 GiB | Reverse proxy and service dashboard |
+| NetBird Gateway | 2 | 2 GiB | 12 GiB | Secure remote network access |
+| Media Server | 3 | 4 GiB | 30 GiB | Containerized media applications |
+| **Total** | **7** | **9 GiB** | **62 GiB** | |
+
+### Virtual Machine Configuration
+
+All virtual machines utilize:
+
+- KVM virtualization
+- Linux guest operating systems
+- Single virtual CPU socket
+- x86-64-v2-AES virtual CPU model
+- Workload-specific resource allocation
+
+Virtual machines provide independent operating system
+environments and separate infrastructure responsibilities.
 
 ## Linux Container Inventory
 
-| Workload | Platform | Purpose |
-| --- | --- | --- |
-| Pi-hole | LXC | Centralized DNS filtering and resolution |
+| Component | Configuration |
+| --- | --- |
+| Workload | Pi-hole |
+| Virtualization Type | LXC |
+| Operating System | Debian |
+| CPU Allocation | 1 core |
+| Memory Allocation | 1 GiB |
+| Root Filesystem | 8 GiB |
+| Swap Allocation | 512 MiB |
+| Storage Backend | ZFS |
+| Security Model | Unprivileged container |
+| Purpose | DNS filtering and recursive resolution |
+
+### Container Design Considerations
+
+Pi-hole and Unbound operate within a dedicated Linux
+container to provide lightweight DNS infrastructure.
+
+Operating system-level virtualization reduces resource
+overhead compared to a dedicated virtual machine.
+
+The unprivileged container provides additional isolation
+by mapping container user privileges to unprivileged
+host users.
 
 ## Infrastructure Services
 
 ### DNS Services
 
-Deployment platform: Linux container (LXC).
+Deployment platform: Debian Linux container (LXC).
 
 | Service | Responsibility |
 | --- | --- |
@@ -46,11 +92,19 @@ Deployment platform: Linux container (LXC).
 | Unbound | Recursive DNS resolution |
 
 DNS services are maintained independently of application
-workloads.
+workloads to provide centralized name resolution.
+
+#### Design Considerations
+
+- Lightweight resource allocation
+- Centralized DNS management
+- Recursive DNS resolution
+- Network-wide DNS filtering
+- Separation from application workloads
 
 ### Web Services
 
-Deployment platform: Virtual machine.
+Deployment platform: Dedicated virtual machine.
 
 | Service | Responsibility |
 | --- | --- |
@@ -60,6 +114,14 @@ Deployment platform: Virtual machine.
 
 Web services are grouped together to centralize application
 access and service navigation.
+
+#### Design Considerations
+
+- Centralized reverse proxy management
+- Simplified internal web service access
+- Separation of frontend and backend services
+- Centralized application navigation
+- Containerized application deployment
 
 ### Remote Access Gateway
 
@@ -72,14 +134,22 @@ Deployment platform: Dedicated virtual machine.
 Remote access functionality is isolated from general
 application workloads.
 
+#### Design Considerations
+
+- Encrypted remote connectivity
+- Dedicated remote access workload
+- Access to authorized internal resources
+- Separation of remote access and reverse proxy services
+- Policy-based access management
+
 ### Media Server
 
-Deployment platform: Virtual machine.
+Deployment platform: Dedicated virtual machine.
 
 | Service | Responsibility |
 | --- | --- |
 | Docker | Container runtime |
-| Docker Compose | Container lifecycle management |
+| Docker Compose | Declarative container configuration and lifecycle management |
 | YAMS | Media application deployment framework |
 | Jellyfin | Media streaming and management |
 | Portainer | Container administration |
@@ -98,6 +168,16 @@ network-attached storage.
 Containerized applications are logically separated
 from the underlying virtualization host.
 
+#### Design Considerations
+
+- Containerized application deployment
+- Centralized persistent media storage
+- Network-based storage integration
+- Separation of application and media data
+- VPN connectivity for designated workloads
+- Automated service recovery
+- Simplified application maintenance
+
 ## Storage Resource Inventory
 
 | Storage Resource | Type | Reported Capacity | Purpose |
@@ -110,21 +190,93 @@ from the underlying virtualization host.
 Reported storage capacities represent logical storage
 resources and may overlap with underlying physical storage.
 
+### Storage Utilization Baseline
+
+Measurements collected on December 14, 2026.
+
+| Storage Resource | Utilization | Status |
+| --- | --- | --- |
+| Media Storage | 1.51% | Active |
+| Backup Storage | 20.92% | Active |
+| Local Storage | 1.17% | Active |
+| Local ZFS | 27.98% | Active |
+
+These measurements represent a point-in-time snapshot
+rather than historical storage utilization trends.
+
+### Storage Architecture
+
+Local ZFS storage supports virtual machine disks and
+Linux container filesystems.
+
+Network-attached storage provides persistent media
+storage and a centralized infrastructure backup destination.
+
+Separating compute resources from persistent media storage
+reduces dependency on local virtualization host capacity.
+
+RAID redundancy is not currently implemented on the NAS.
+
 ## Resource Management
 
-Virtual machine memory and storage allocations are
-configured according to workload responsibilities.
+### Combined Workload Allocation
 
-Current virtual machine allocations:
+| Workload | Platform | CPU | Memory | Disk |
+| --- | --- | --- | --- | --- |
+| Web Services | VM | 2 | 3 GiB | 20 GiB |
+| NetBird Gateway | VM | 2 | 2 GiB | 12 GiB |
+| Media Server | VM | 3 | 4 GiB | 30 GiB |
+| Pi-hole | LXC | 1 | 1 GiB | 8 GiB |
+| **Total** | | **8** | **10 GiB** | **70 GiB** |
 
-- Total configured VM memory: 9 GiB
-- Total configured VM boot disk capacity: 62 GiB
-- Virtual machines: 3
-- Linux containers: 1
+### Configured Resource Allocation
 
-Additional resources are required for Linux containers,
-hypervisor operations, filesystem caching, and management
-services.
+| Resource | Host Capacity | Workload Allocation |
+| --- | --- | --- |
+| CPU Cores | 6 | 8 virtual cores |
+| Memory | 16 GiB | 10 GiB |
+| Local Physical Storage | 120 GB | 70 GiB configured workload disks |
+
+### CPU Allocation
+
+The infrastructure utilizes a configured CPU allocation
+ratio of approximately 1.33:1.
+
+Virtual CPU scheduling allows multiple workloads to share
+available physical CPU resources.
+
+Configured CPU allocation does not represent simultaneous
+processor utilization.
+
+CPU overcommitment allows more flexible resource allocation
+provided concurrent workload demand remains manageable.
+
+### Memory Allocation
+
+Approximately 62.5% of installed physical memory is
+assigned to virtual machines and Linux containers.
+
+Remaining physical memory capacity must accommodate:
+
+- Hypervisor operations
+- ZFS filesystem caching
+- Infrastructure management services
+- Operating system processes
+- Future workload expansion
+
+Configured memory allocation does not represent actual
+memory consumption.
+
+### Storage Allocation
+
+Virtual workloads utilize 70 GiB of configured boot disk
+and root filesystem capacity.
+
+Configured virtual disk capacity does not necessarily
+represent actual physical storage consumption.
+
+Persistent media data and infrastructure backups are
+maintained on network-attached storage.
 
 ## Infrastructure Dependencies
 
@@ -136,15 +288,62 @@ services.
 | Media Server | Docker, DNS, network connectivity and NFS |
 | Backup Services | Proxmox and NAS availability |
 
+### Dependency Management
+
+Service availability depends on the availability of
+underlying infrastructure components.
+
+Dependency management is particularly important for
+containerized workloads utilizing network-attached storage.
+
+Existing reliability improvements include:
+
+- Explicit Docker startup dependencies
+- NFS storage availability requirements
+- Systemd-based service recovery
+- Automated recovery timers
+- Scheduled infrastructure backups
+
+These mechanisms reduce the need for manual intervention
+during certain infrastructure startup and recovery scenarios.
+
+## Infrastructure Availability
+
+All three virtual machines and the Pi-hole Linux container
+were running at the time of inventory collection.
+
+All configured Proxmox storage resources reported an
+active status.
+
+### Current Limitations
+
+- Single physical virtualization host
+- Single physical host network interface
+- Limited physical memory capacity
+- Shared network storage dependencies
+- No NAS RAID redundancy
+- No compute-level high availability
+- Centralized DNS dependency
+- Centralized monitoring pending deployment
+
 ## Capacity Planning
 
 Future infrastructure expansion includes:
 
-- Increasing physical host memory
-- Deploying monitoring and observability services
+- Increasing physical memory capacity
+- Deploying Uptime Kuma for service availability monitoring
+- Deploying Prometheus for infrastructure metrics
+- Implementing Grafana monitoring dashboards
+- Establishing historical resource utilization baselines
 - Provisioning a dedicated PostgreSQL environment
 - Expanding infrastructure automation
+- Implementing Terraform infrastructure as code
+- Implementing Ansible configuration management
 - Improving backup and disaster recovery capabilities
+
+Future resource allocation decisions will be informed
+by measured workload utilization rather than configured
+resource capacity alone.
 
 ## Inventory Verification
 
@@ -152,15 +351,38 @@ Virtual workload and storage inventory information was
 collected on December 14, 2026, using the following
 read-only Proxmox commands:
 
-- qm list
-- pct list
-- pvesm status
+| Command | Purpose |
+| --- | --- |
+| `qm list` | Virtual machine inventory |
+| `pct list` | Linux container inventory |
+| `pvesm status` | Storage resource inventory |
+| `qm config` | Virtual machine resource configuration |
+| `pct config` | Linux container resource configuration |
 
 Application service information is based on existing
-deployment documentation.
+deployment documentation and will be verified individually
+during detailed subsystem documentation.
+
+Resource allocation and storage utilization measurements
+will be updated as infrastructure changes are implemented.
+
+## Related Documentation
+
+- [Physical Infrastructure Architecture](physical-architecture.md)
+- [Logical Infrastructure Architecture](logical-architecture.md)
+- [Hardware Inventory](hardware-inventory.md)
+- [Infrastructure Diagrams](diagrams/)
+- [Virtualization](../virtualization/)
+- [Container Infrastructure](../containers/)
+- [Storage Infrastructure](../storage/)
+- [DNS Infrastructure](../dns/)
+- [Infrastructure Security](../security/)
+- [Monitoring and Observability](../observability/)
+- [Backup and Disaster Recovery](../backup-and-recovery/)
 
 ## Security Notice
 
-Internal IP addresses, workload identifiers, credentials,
-VPN configuration details, and sensitive operational
-information are excluded from this public inventory.
+Internal IP addresses, MAC addresses, workload identifiers,
+credentials, VPN configuration details, and sensitive
+operational information are intentionally excluded from
+this public inventory.
