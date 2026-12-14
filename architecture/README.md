@@ -18,11 +18,13 @@ architecture of my personal infrastructure lab.
 
 
 
+
 ## Documentation
 
 - [Physical Infrastructure Architecture](physical-architecture.md)
 - [Logical Infrastructure Architecture](logical-architecture.md)
 - [Hardware Inventory](hardware-inventory.md)
+- [Service Inventory](service-inventory.md)
 - [Infrastructure Diagrams](diagrams/)
 
 
