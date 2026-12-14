@@ -15,11 +15,14 @@ architecture of my personal infrastructure lab.
 
 ![Infrastructure Overview](diagrams/infrastructure-overview.drawio.svg)
 
+
+
 ## Documentation
 
 - [Physical Infrastructure Architecture](physical-architecture.md)
-- [Architecture Diagrams](diagrams/)
-- [Editable Draw.io Source](diagrams/infrastructure-overview.drawio)
+- [Logical Infrastructure Architecture](logical-architecture.md)
+- [Infrastructure Diagrams](diagrams/)
+
 
 
 
