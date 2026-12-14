@@ -9,7 +9,7 @@ The architecture emphasizes separation of responsibilities, infrastructure maint
 
 ## Architecture Diagram
 
-![High-Level Infrastructure Architecture](diagrams/infrastructure-overview.drawio.svg)
+![High-Level Infrastructure Architecture](diagrams/infrastructure-overview.svg)
 
 ## Network Architecture
 
