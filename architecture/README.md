@@ -10,6 +10,20 @@ architecture of my personal infrastructure lab.
 - Network topology
 - Infrastructure design decisions
 
-## Status
 
-Documentation in progress.
+## High-Level Infrastructure Architecture
+
+![Infrastructure Overview](diagrams/infrastructure-overview.drawio.svg)
+
+## Documentation
+
+- [Physical Infrastructure Architecture](physical-architecture.md)
+- [Architecture Diagrams](diagrams/)
+- [Editable Draw.io Source](diagrams/infrastructure-overview.drawio)
+
+
+
+
+
+
+
