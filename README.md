@@ -1,237 +1,593 @@
 
 # Homelab Infrastructure
 
-## Overview
+A continuously evolving infrastructure engineering
+project focused on virtualization, network architecture,
+self-hosted services, security, automation, observability,
+and operational reliability.
 
-A personal infrastructure engineering environment focused on
-the design, deployment, security, automation, reliability,
-and maintenance of self-hosted infrastructure.
+This repository documents the design, implementation,
+administration, and continuous improvement of a
+privately managed homelab environment.
 
-This project serves as a hands-on environment for applying
-enterprise infrastructure principles, evaluating technologies,
-developing operational procedures, and documenting architectural
-decisions.
+The project applies infrastructure engineering
+principles to a practical environment with real
+operational dependencies, resource constraints,
+security requirements, and recovery considerations.
 
-The infrastructure is continuously evolving to incorporate
-additional automation, observability, database engineering,
-network security, and disaster recovery capabilities.
+## Project Objectives
 
-## Infrastructure Overview
+- Design and maintain scalable infrastructure.
+- Implement logical network segmentation.
+- Manage virtualized and containerized workloads.
+- Establish centralized infrastructure services.
+- Implement controlled remote access.
+- Improve infrastructure security and reliability.
+- Develop repeatable maintenance procedures.
+- Establish backup and disaster recovery capabilities.
+- Implement infrastructure automation.
+- Develop monitoring and observability capabilities.
+- Document architectural decisions and trade-offs.
+- Establish repeatable infrastructure validation.
 
-![High-Level Infrastructure Architecture](architecture/diagrams/infrastructure-overview.drawio.svg)
+## Infrastructure Architecture
+
+![Infrastructure Overview](architecture/diagrams/infrastructure-overview.drawio.svg)
 
 The environment utilizes centralized virtualization,
-segmented networking, containerized applications,
-secure remote connectivity, recursive DNS resolution,
-and network-attached storage.
+segmented networking, network-attached storage,
+and independently managed infrastructure workloads.
 
-## Engineering Objectives
+Infrastructure services are separated according
+to their operational responsibilities and resource
+requirements.
 
-- Infrastructure and systems architecture
-- Network engineering and segmentation
-- Virtualization and resource management
-- Containerized application deployment
-- Infrastructure security and access management
-- Infrastructure as code
-- Configuration management
-- Service reliability and automated recovery
-- Monitoring and observability
-- Database infrastructure
-- Backup and disaster recovery
-- Technical documentation and incident management
+- [Architecture Documentation](architecture/)
+- [Logical Architecture](architecture/logical-architecture.md)
+- [Hardware Inventory](architecture/hardware-inventory.md)
+- [Service Inventory](architecture/service-inventory.md)
+- [Architecture Decision Records](architecture/design-decisions/)
+
+## Technology Stack
+
+| Category | Technologies |
+| --- | --- |
+| Virtualization | Proxmox VE, KVM, LXC |
+| Operating Systems | Debian, Linux |
+| Containerization | Docker, Docker Compose |
+| Networking | Ubiquiti UniFi, VLANs, IPv4, IPv6 |
+| Network Security | Zone-Based Firewall, Network Isolation |
+| DNS | Pi-hole, Unbound |
+| Reverse Proxy | Nginx Proxy Manager |
+| Remote Access | NetBird, WireGuard |
+| Storage | UGREEN NAS, NFS, ZFS |
+| Service Management | systemd |
+| Application Management | Portainer |
+| Service Dashboard | Homarr |
+| Media Infrastructure | Jellyfin |
+| Version Control | Git, GitHub |
+| Documentation | Markdown, Draw.io |
 
 ## Physical Infrastructure
 
 | Component | Hardware | Responsibility |
 | --- | --- | --- |
-| Compute | HP EliteDesk 800 G4 DM | Centralized virtualization |
+| Virtualization Host | HP EliteDesk 800 G4 DM | Compute and virtual workloads |
 | Network Gateway | UniFi Cloud Gateway Fiber | Routing and firewall |
-| Wireless Access Point | UniFi U7 Pro XG | Wireless connectivity |
-| Managed Switch | UniFi Flex Mini 2.5G | Network switching |
-| Network Storage | UGREEN NASync DXP2800 | Persistent data and backups |
+| Managed Switch | UniFi Flex Mini 2.5G | Ethernet connectivity |
+| Wireless Access Point | UniFi U7 Pro XG | Wireless infrastructure |
+| Network Storage | UGREEN NASync DXP2800 | Persistent storage and backups |
 
-## Technology Stack
+### Virtualization Host
 
-### Deployed Technologies
-
-| Category | Technologies |
+| Specification | Configuration |
 | --- | --- |
-| Networking | Ubiquiti UniFi, VLANs |
-| Virtualization | Proxmox VE, KVM, LXC |
-| Operating Systems | Debian, Linux |
-| Containers | Docker, Docker Compose |
-| Storage | ZFS, NFS, UGREEN NAS |
-| DNS | Pi-hole, Unbound |
-| Remote Access | NetBird, WireGuard |
-| Reverse Proxy | Nginx Proxy Manager |
-| Service Dashboard | Homarr |
-| Media Infrastructure | Jellyfin, YAMS |
-| Container Management | Portainer |
-| Automation | Systemd services and timers |
-| Version Control | Git, GitHub |
+| Processor | Intel Core i5-8500 |
+| Physical CPU Cores | 6 |
+| Memory | 16 GB DDR4 |
+| Local Storage | 120 GB SATA SSD |
+| Network Interface | 1 GbE |
+| Hypervisor | Proxmox VE |
 
-### Planned Technologies
+Local storage primarily supports the hypervisor,
+virtual machine operating systems, and
+infrastructure software.
 
-| Category | Technologies |
-| --- | --- |
-| Infrastructure as Code | Terraform |
-| Configuration Management | Ansible |
-| Availability Monitoring | Uptime Kuma |
-| Metrics Collection | Prometheus |
-| Visualization | Grafana |
-| Database Infrastructure | PostgreSQL |
-| Backup Infrastructure | Proxmox Backup Server evaluation |
-| CI/CD | Automated infrastructure validation |
+Network-attached storage provides centralized
+persistent data and backup storage.
 
-## Infrastructure Capabilities
+## Virtual Infrastructure
 
-### Network Engineering
+The virtualization environment separates
+infrastructure responsibilities into dedicated
+virtual machines and Linux containers.
+
+| Workload | Platform | vCPU | Memory | Responsibility |
+| --- | --- | --- | --- | --- |
+| DNS Services | LXC | 1 | 1 GB | DNS filtering and recursive resolution |
+| Web Services | VM | 2 | 3 GB | Reverse proxy and service dashboard |
+| Remote Access Gateway | VM | 2 | 2 GB | Encrypted remote connectivity |
+| Media Server | VM | 3 | 4 GB | Containerized media services |
+
+Virtual workloads utilize a VLAN-aware
+Linux network bridge for connectivity.
+
+Resource allocation is evaluated against
+available physical hardware and operational
+requirements.
+
+## Network Infrastructure
+
+![Network Topology](networking/diagrams/network-topology.svg)
+
+The network utilizes UniFi-managed routing,
+switching, wireless infrastructure, and
+zone-based firewall policies.
+
+### Network Segmentation
+
+| Network | Responsibility | Status |
+| --- | --- | --- |
+| Core | Foundational network infrastructure | Deployed |
+| Trusted | Trusted endpoints and infrastructure services | Deployed |
+| IoT | Restricted connected devices | Deployed |
+| Guest | Visitor connectivity | Deployed |
+| Surveillance | Dedicated surveillance infrastructure | Planned |
+
+Network segmentation establishes independent
+broadcast domains and supports controlled
+communication through gateway firewall policies.
+
+### Networking Capabilities
 
 - VLAN-based network segmentation
-- Centralized routing and firewall administration
-- Wired and wireless network integration
-- VLAN-aware virtual networking
-- Secure remote connectivity
+- Centralized routing and DHCP administration
+- Zone-based firewall policies
+- Stateful traffic management
+- IPv4 and IPv6 configuration
+- Wi-Fi 7 wireless infrastructure
+- Guest wireless client isolation
+- Centralized DNS distribution
+- Multicast and service discovery
+- Multi-gigabit storage connectivity
+- VLAN-aware virtualization networking
 
-### Virtualization
+Detailed network configuration, design
+considerations, and validation procedures
+are maintained in the networking section.
 
-- Centralized virtual machine management
-- Lightweight Linux container deployment
-- Workload-specific resource allocation
-- Local ZFS storage
-- Network storage integration
-- Scheduled workload backups
+[Explore Network Infrastructure](networking/)
 
-### Infrastructure Services
+## DNS Architecture
+
+Pi-hole and Unbound provide centralized DNS
+filtering and recursive resolution.
+
+The DNS infrastructure operates within
+a dedicated Linux container, separating
+name resolution responsibilities from
+general application workloads.
+
+### DNS Responsibilities
 
 - Centralized DNS filtering
 - Recursive DNS resolution
-- Reverse proxy management
-- Containerized application hosting
-- Centralized service navigation
-- Remote network access
+- Internal hostname resolution
+- DNS query visibility
+- Network-wide resolver administration
 
-### Reliability and Automation
+Centralized DNS introduces an infrastructure
+availability dependency that will be addressed
+through future monitoring and resilience work.
 
-- Explicit service dependency management
-- Network storage startup dependencies
-- Systemd-based automated service recovery
-- Scheduled infrastructure backups
-- Incident investigation and corrective actions
+[Explore DNS Infrastructure](dns/)
 
-## Documentation
+## Application Hosting
 
-| Section | Description |
+Docker and Docker Compose provide containerized
+application hosting within dedicated virtual
+machine environments.
+
+Application services are separated from
+foundational network and DNS infrastructure.
+
+### Application Infrastructure
+
+| Component | Responsibility |
 | --- | --- |
-| [Architecture](architecture/) | Physical and logical architecture, inventories, diagrams, and design decisions |
-| [Networking](networking/) | Network topology, VLANs, routing, firewall policies, and connectivity |
-| [Virtualization](virtualization/) | Proxmox, virtual machines, Linux containers, and resource management |
-| [Storage](storage/) | NAS infrastructure, NFS, ZFS, and persistent storage |
-| [Containers](containers/) | Docker, Docker Compose, application deployment, and lifecycle management |
-| [DNS](dns/) | Pi-hole, Unbound, DNS resolution, and troubleshooting |
-| [Security](security/) | Network isolation, remote access, and infrastructure security |
-| [Automation](automation/) | Service recovery, configuration management, and infrastructure as code |
-| [Databases](databases/) | Planned PostgreSQL infrastructure and database engineering |
-| [Observability](observability/) | Planned monitoring, metrics, dashboards, and alerting |
-| [Backup and Recovery](backup-and-recovery/) | Backup strategies, retention, restoration, and disaster recovery |
-| [Troubleshooting](troubleshooting/) | Infrastructure incidents, diagnostics, corrective actions, and lessons learned |
-| [Roadmap](roadmap/) | Infrastructure improvements and future engineering projects |
+| Docker | Container runtime |
+| Docker Compose | Multi-container service configuration |
+| Nginx Proxy Manager | Application reverse proxy |
+| Portainer | Container administration |
+| Homarr | Centralized service dashboard |
+| Jellyfin | Self-hosted media application |
+
+Persistent application data is managed through
+appropriate local and network storage.
+
+Application dependencies and service recovery
+requirements are documented separately.
+
+## Remote Access Architecture
+
+NetBird provides encrypted remote network
+connectivity through a dedicated virtual
+gateway.
+
+Remote access is maintained independently
+from application reverse proxy infrastructure.
+
+### Design Objectives
+
+- Authorized remote connectivity
+- Encrypted network communication
+- Centralized peer management
+- Controlled access to internal resources
+- Reduced reliance on direct application exposure
+- Independent remote connectivity administration
+
+Actual resource access is governed by configured
+routes and access policies.
+
+Comprehensive remote access policy validation
+remains part of the operational testing roadmap.
+
+## Storage Architecture
+
+The infrastructure utilizes a combination
+of local SSD storage and centralized
+network-attached storage.
+
+### Storage Responsibilities
+
+| Storage Layer | Responsibility |
+| --- | --- |
+| Local SSD | Hypervisor and virtual operating systems |
+| Local ZFS | Virtual workload storage |
+| Network-Attached Storage | Persistent data and backup storage |
+| NFS | Network filesystem connectivity |
+
+Network storage supports storage-dependent
+application workloads and infrastructure backups.
+
+The environment currently utilizes a 1 GbE
+virtualization host connection and multi-gigabit
+NAS connectivity.
+
+Storage throughput and performance baselines
+remain pending formal measurement.
+
+## Security Architecture
+
+The infrastructure incorporates multiple
+security controls across network, virtualization,
+application, and remote access layers.
+
+### Security Principles
+
+- Logical network segmentation
+- Controlled inter-network access
+- Least-privilege access where practical
+- Restricted infrastructure administration
+- Independent remote access management
+- Separation of sensitive operational information
+- Configuration review and validation
+- Controlled infrastructure changes
+
+Security controls are evaluated according
+to their actual configuration and operational
+behavior.
+
+The documentation does not represent a
+completed security audit.
+
+[Explore Infrastructure Security](security/)
+
+## Backup and Disaster Recovery
+
+The environment utilizes network-attached
+storage as a centralized backup destination
+for virtual infrastructure.
+
+### Current Capabilities
+
+- Proxmox virtual workload backups
+- NFS-based backup storage
+- Configured backup retention
+- Separation of compute and backup storage
+- Documented service recovery considerations
+
+### Future Improvements
+
+- Validate backup restoration procedures.
+- Review infrastructure backup coverage.
+- Establish configuration backup procedures.
+- Evaluate Proxmox Backup Server.
+- Evaluate independent off-device and
+  off-site backup storage.
+- Establish recovery objectives.
+- Document repeatable disaster recovery tests.
+
+Backup availability does not independently
+establish recoverability.
+
+Restore testing remains an essential component
+of future disaster recovery validation.
+
+## Operational Reliability
+
+The infrastructure is maintained through
+controlled configuration changes, dependency
+management, troubleshooting, and operational
+documentation.
+
+Previous operational incidents have identified
+opportunities to improve service startup
+dependencies and automated recovery.
+
+### Reliability Engineering
+
+- Infrastructure dependency identification
+- Network filesystem availability checks
+- systemd service dependency management
+- Automated service recovery mechanisms
+- Configuration validation
+- Incident investigation
+- Root cause analysis
+- Post-maintenance verification
+
+The environment will continue to evolve
+based on documented operational findings.
+
+## Monitoring and Observability
+
+Centralized monitoring and observability
+represent a planned infrastructure enhancement.
+
+Deployment is scheduled after the planned
+virtualization host memory upgrade.
+
+| Technology | Responsibility | Status |
+| --- | --- | --- |
+| Uptime Kuma | Service availability monitoring | Planned |
+| Prometheus | Infrastructure metrics collection | Planned |
+| Grafana | Metrics visualization and dashboards | Planned |
+| Exporters | Host, workload, and service metrics | Planned |
+| Alerting | Actionable infrastructure notifications | Planned |
+
+Monitoring will support infrastructure
+availability, troubleshooting, capacity planning,
+and historical performance analysis.
+
+[Explore Observability](observability/)
+
+## Infrastructure Automation
+
+Infrastructure automation will be introduced
+incrementally to improve configuration
+consistency, repeatability, and maintainability.
+
+| Technology | Responsibility | Status |
+| --- | --- | --- |
+| Docker Compose | Declarative application configuration | Deployed |
+| systemd | Service dependencies and recovery | Deployed |
+| Terraform | Infrastructure provisioning | Planned |
+| Ansible | Configuration management | Planned |
+| CI/CD | Configuration validation and automation | Planned |
+
+Automation development will begin with
+isolated test workloads before introducing
+changes to existing operational services.
+
+[Explore Infrastructure Automation](automation/)
 
 ## Architecture Decision Records
 
-Architectural decisions are documented through Architecture
-Decision Records (ADRs).
+Architectural decisions are documented
+through Architecture Decision Records.
 
-Each record captures the technical context, decision drivers,
-alternatives, selected approach, rationale, trade-offs,
-risks, and validation considerations.
+These records capture:
 
-The decision records distinguish implemented infrastructure
-from proposed architectural improvements.
+- Infrastructure context
+- Design requirements
+- Alternative solutions
+- Selected approaches
+- Technical rationale
+- Trade-offs and limitations
+- Operational risks
+- Validation requirements
+- Future considerations
 
-[View Architecture Decision Records](architecture/design-decisions/)
+Architecture Decision Records provide
+traceability between infrastructure requirements
+and implementation decisions.
 
-## Current Infrastructure Status
+[Explore Architecture Decision Records](architecture/design-decisions/)
 
-| Infrastructure Area | Implementation Status |
-| --- | --- |
-| Network Segmentation | Deployed |
-| Virtualization | Deployed |
-| Centralized Storage | Deployed |
-| DNS Infrastructure | Deployed |
-| Container Infrastructure | Deployed |
-| Reverse Proxy | Deployed |
-| Remote Access | Deployed |
-| Automated Service Recovery | Deployed |
-| Scheduled Backups | Deployed |
-| Comprehensive Disaster Recovery | In Progress |
-| Centralized Observability | Planned |
-| PostgreSQL Infrastructure | Planned |
-| Infrastructure as Code | Planned |
-| Configuration Management | Planned |
-| CI/CD Automation | Planned |
+## Infrastructure Validation
 
-Implementation status does not imply that all configurations,
-security policies, or recovery procedures have completed
-formal validation.
+Infrastructure validation is designed to
+establish repeatable verification of
+configuration and operational behavior.
 
-## Documentation Progress
+### Validation Areas
 
-- [x] Repository initialization
-- [x] Physical infrastructure architecture
-- [x] Logical infrastructure architecture
-- [x] High-level infrastructure diagram
-- [x] Hardware inventory
-- [x] Service and resource inventory
-- [x] Architecture decision records
-- [ ] Detailed networking documentation
-- [ ] Virtualization documentation
-- [ ] Storage infrastructure documentation
-- [ ] Container infrastructure documentation
-- [ ] DNS infrastructure documentation
-- [ ] Security documentation
-- [ ] Automation documentation
-- [ ] Backup and recovery documentation
-- [ ] Troubleshooting case studies
-- [ ] Monitoring and observability implementation
-- [ ] PostgreSQL infrastructure implementation
-- [ ] Infrastructure as code implementation
+- Network connectivity
+- VLAN assignments
+- DHCP address distribution
+- DNS resolution
+- Firewall policy enforcement
+- Wireless connectivity
+- Network isolation
+- Storage availability
+- Remote access
+- Application availability
+- Infrastructure performance
 
-## Design Principles
+Configuration inspection and operational
+testing are treated as separate validation
+activities.
 
-- Security through logical separation and controlled access
-- Separation of infrastructure responsibilities
-- Resource-efficient workload deployment
-- Separation of compute and persistent storage
-- Repeatable and maintainable configurations
-- Explicit infrastructure dependency management
-- Documented architectural trade-offs
-- Incremental automation and continuous improvement
-- Data-driven infrastructure capacity planning
+[Explore Network Validation](networking/network-validation.md)
 
-## Security and Privacy
+## Documentation Index
 
-This repository contains sanitized infrastructure documentation
-intended for professional and educational purposes.
+| Section | Description | Status |
+| --- | --- | --- |
+| [Architecture](architecture/) | Infrastructure design, inventory, and architectural decisions | Baseline Complete |
+| [Networking](networking/) | Routing, switching, VLANs, firewall, wireless, and validation | Baseline Complete |
+| Virtualization | Proxmox configuration and workload administration | Detailed Documentation Pending |
+| Storage | Local storage, NAS, and NFS architecture | Detailed Documentation Pending |
+| [DNS](dns/) | DNS filtering and recursive resolution | Detailed Documentation Pending |
+| Container Infrastructure | Docker and application hosting | Detailed Documentation Pending |
+| Remote Access | NetBird architecture and administration | Detailed Documentation Pending |
+| [Security](security/) | Infrastructure security and access controls | In Progress |
+| Backup and Recovery | Backup architecture and recovery procedures | In Progress |
+| Troubleshooting | Incident investigation and operational runbooks | In Progress |
+| [Observability](observability/) | Monitoring, metrics, dashboards, and alerts | Planned |
+| [Automation](automation/) | Infrastructure as Code and configuration management | Planned |
 
-Sensitive information, including credentials, private keys,
-internal network addresses, hardware identifiers, and detailed
-operational configurations, is intentionally excluded.
+## Project Roadmap
 
-Operational runbooks and sensitive infrastructure information
-are maintained separately.
+### Phase 1 - Architecture Documentation
+
+- [x] Establish repository structure.
+- [x] Document infrastructure architecture.
+- [x] Create infrastructure overview diagram.
+- [x] Document physical hardware inventory.
+- [x] Document virtual workload inventory.
+- [x] Establish Architecture Decision Records.
+
+### Phase 2 - Network Documentation
+
+- [x] Document UniFi infrastructure.
+- [x] Document physical and logical topology.
+- [x] Create detailed network topology diagram.
+- [x] Document VLAN segmentation.
+- [x] Document routing and firewall architecture.
+- [x] Document multicast and service discovery.
+- [x] Document IPv4, IPv6, and DHCP configuration.
+- [x] Document wireless infrastructure.
+- [x] Establish network validation methodology.
+- [ ] Complete formal operational network testing.
+
+### Phase 3 - Infrastructure Services
+
+- [ ] Complete Proxmox platform documentation.
+- [ ] Document virtual machine configurations.
+- [ ] Document Linux container configurations.
+- [ ] Complete DNS infrastructure documentation.
+- [ ] Document Docker application architecture.
+- [ ] Document reverse proxy configuration.
+- [ ] Document remote access architecture.
+- [ ] Document centralized storage configuration.
+
+### Phase 4 - Operational Reliability
+
+- [ ] Document infrastructure backup procedures.
+- [ ] Establish disaster recovery runbooks.
+- [ ] Validate backup restoration.
+- [ ] Document historical infrastructure incidents.
+- [ ] Resolve cross-VLAN service discovery issues.
+- [ ] Establish infrastructure performance baselines.
+- [ ] Review infrastructure security controls.
+
+### Phase 5 - Monitoring and Automation
+
+- [ ] Upgrade virtualization host memory.
+- [ ] Deploy service availability monitoring.
+- [ ] Implement infrastructure metrics collection.
+- [ ] Develop Grafana dashboards.
+- [ ] Configure actionable infrastructure alerts.
+- [ ] Develop Terraform provisioning workflows.
+- [ ] Develop Ansible configuration workflows.
+- [ ] Implement automated configuration validation.
+
+### Phase 6 - Infrastructure Expansion
+
+- [ ] Deploy dedicated PostgreSQL infrastructure.
+- [ ] Establish database administration and
+      recovery procedures.
+- [ ] Evaluate dedicated infrastructure segmentation.
+- [ ] Develop an isolated networking lab.
+- [ ] Develop an isolated security testing lab.
+- [ ] Implement dedicated surveillance networking.
+- [ ] Evaluate local AI infrastructure.
+- [ ] Explore database-backed knowledge retrieval.
+
+## Engineering Focus Areas
+
+This project demonstrates practical experience
+and continued development across:
+
+- Infrastructure engineering
+- Infrastructure architecture
+- Network engineering
+- Linux systems administration
+- Virtualization
+- Container orchestration and management
+- Infrastructure security
+- Database infrastructure
+- Storage administration
+- Disaster recovery
+- Operational troubleshooting
+- Infrastructure automation
+- Monitoring and observability
+- Technical documentation
+
+## Project Philosophy
+
+Infrastructure should be understandable,
+maintainable, recoverable, and appropriately
+secured.
+
+Technology selection is driven by operational
+requirements, resource availability, reliability,
+security considerations, and long-term
+maintainability.
+
+Infrastructure improvements are evaluated
+incrementally rather than introducing
+unnecessary complexity into working services.
+
+Documentation is maintained as an integral
+component of the infrastructure lifecycle.
+
+## Security and Privacy Notice
+
+This repository contains sanitized infrastructure
+documentation intended for professional,
+educational, and technical reference purposes.
+
+The following information is excluded:
+
+- Authentication credentials
+- API tokens and private keys
+- VPN enrollment information
+- Public IP addresses
+- Actual internal network addressing
+- Sensitive device identifiers
+- Wireless network credentials
+- Private configuration backups
+- Sensitive firewall matching conditions
+
+Illustrative configurations and example addresses
+do not represent live infrastructure configuration.
+
+Operational security is prioritized over
+documentation completeness.
 
 ## Project Status
 
 Active development and continuous improvement.
 
-Infrastructure documentation is updated as configurations
-are verified, architectural decisions are made, and new
-capabilities are implemented.
+Architecture and networking baseline documentation
+completed on December 15, 2026.
 
-## Author
+Additional infrastructure documentation,
+operational validation, automation, and
+observability capabilities remain in development.
 
-Michael Patterson | MPNodeX
+---
 
-IT Professional focused on infrastructure, virtualization,
-networking, cloud technologies, database systems, and automation.
+Maintained by MPNodeX
