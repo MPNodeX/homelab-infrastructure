@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="730" viewBox="0 0 1000 730">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="500" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f172a">MPNodeX | Network Topology</text>
+<path d="M500.0 110 V131.5 H500.0 V153" stroke="#64748b" stroke-width="2.2" fill="none"/>
+<text x="500.0" y="140" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">WAN</text>
+<path d="M500.0 229 V274.5 H180.0 V320" stroke="#64748b" stroke-width="2.2" fill="none"/>
+<text x="180.0" y="307" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">2.5 GbE</text>
+<path d="M500.0 229 V274.5 H500.0 V320" stroke="#64748b" stroke-width="2.2" fill="none"/>
+<text x="500.0" y="307" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">1 GbE</text>
+<path d="M500.0 229 V274.5 H820.0 V320" stroke="#64748b" stroke-width="2.2" fill="none"/>
+<text x="820.0" y="307" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">1 GbE</text>
+<path d="M180.0 390 V427.5 H180.0 V465" stroke="#64748b" stroke-width="2.2" fill="none"/>
+<text x="180.0" y="452" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">2.5 GbE</text>
+<path d="M500.0 390 V427.5 H500.0 V465" stroke="#64748b" stroke-width="2.2" fill="none"/>
+<text x="500.0" y="452" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">Shared host interface</text>
+<path d="M820.0 390 V427.5 H820.0 V465" stroke="#2563eb" stroke-width="2.2" fill="none" stroke-dasharray="7 5"/>
+<text x="820.0" y="452" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">Wi-Fi</text>
+<path d="M315 507.5 H365" stroke="#0f766e" stroke-width="2.2" fill="none" stroke-dasharray="7 5"/>
+<text x="340.0" y="499.5" text-anchor="middle" font-size="13" fill="#334155" stroke="#ffffff" stroke-width="5" paint-order="stroke">NFS</text>
+<rect x="365" y="58" width="270" height="52" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<text x="500.0" y="78.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Internet / ISP</text>
+<text x="500.0" y="99.0" text-anchor="middle" font-size="13" fill="#475569">WAN connection</text>
+<rect x="365" y="153" width="270" height="76" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="500.0" y="185.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Cloud Gateway Fiber</text>
+<text x="500.0" y="206.0" text-anchor="middle" font-size="13" fill="#475569">Routing · Firewall · DHCP</text>
+<rect x="45" y="320" width="270" height="70" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+<text x="180.0" y="349.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Flex Mini 2.5G</text>
+<text x="180.0" y="370.0" text-anchor="middle" font-size="13" fill="#475569">Managed switch</text>
+<rect x="365" y="320" width="270" height="70" rx="10" fill="#f8fafc" stroke="#c2410c" stroke-width="2"/>
+<text x="500.0" y="349.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Proxmox host</text>
+<text x="500.0" y="370.0" text-anchor="middle" font-size="13" fill="#475569">HP EliteDesk 800 G4 DM</text>
+<rect x="685" y="320" width="270" height="70" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="820.0" y="349.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">U7 Pro XG</text>
+<text x="820.0" y="370.0" text-anchor="middle" font-size="13" fill="#475569">Wi-Fi 7 access point</text>
+<rect x="45" y="465" width="270" height="85" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+<text x="180.0" y="501.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">UGREEN NAS</text>
+<text x="180.0" y="522.5" text-anchor="middle" font-size="13" fill="#475569">Media storage · Backups</text>
+<rect x="365" y="465" width="270" height="130" rx="10" fill="#f8fafc" stroke="#c2410c" stroke-width="2"/>
+<text x="500.0" y="515.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Virtual workloads</text>
+<text x="500.0" y="536.0" text-anchor="middle" font-size="13" fill="#475569">Pi-hole LXC · Web Services VM</text>
+<text x="500.0" y="555.0" text-anchor="middle" font-size="13" fill="#475569">NetBird Gateway VM · Media Server VM</text>
+<rect x="685" y="465" width="270" height="85" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="820.0" y="501.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Wireless clients</text>
+<text x="820.0" y="522.5" text-anchor="middle" font-size="13" fill="#475569">Trusted endpoints · IoT devices</text>
+<rect x="45" y="635" width="910" height="55" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="500.0" y="656.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Logical segmentation</text>
+<text x="500.0" y="677.5" text-anchor="middle" font-size="13" fill="#475569">Core · Trusted · IoT · Guest  |  Surveillance planned</text>
+<text x="500" y="711" text-anchor="middle" font-size="12" fill="#475569">Solid: wired connectivity / host relationship · Dashed: wireless or logical storage dependency</text></g></svg>
