@@ -1,49 +1,137 @@
-ADR-002: UniFi and VLAN-Based Network Segmentation
-Metadata
-Attribute	Value
-Status	Accepted
-Category	Networking and Security
-Implementation	Deployed
-Documented	2026-12-15
-Context
-The homelab hosts infrastructure services alongside personal endpoints, IoT devices and guest devices. A flat network would place these different trust categories in the same broadcast domain and make access boundaries harder to manage. The network uses a UniFi Cloud Gateway Fiber, U7 Pro XG access point and Flex Mini 2.5G switch.
-Decision Drivers
-- Separate devices according to trust and purpose
-- Centralize routing, wireless and switching administration
-- Control inter-network access without disrupting necessary services
-- Support virtual workloads through VLAN-aware networking
-Alternatives
-The following alternatives are a retrospective engineering comparison, not a record of a formal pre-deployment evaluation.
-Alternative	Advantages	Disadvantages
-Flat LAN	Simple initial setup	Limited separation between device categories
-Separate physical networks	Physical separation	Additional equipment and administrative overhead
-VLANs with gateway firewall policies	Logical segmentation on shared hardware	Requires careful tagging, routing and policy configuration
-Decision
-Use UniFi-managed VLANs to separate Core, Trusted, IoT and Guest networks. Keep Surveillance as a planned network. Integrate Proxmox through its VLAN-aware bridge. Apply gateway firewall policies to regulate inter-VLAN communication; a VLAN alone is not an access-control policy.
-Rationale
-Logical segmentation allows shared physical infrastructure to serve different security and operational requirements. Centralized management makes changes easier to document and review. Trusted endpoints and infrastructure services are currently grouped together; a dedicated server segment may be evaluated later if warranted.
-Positive Consequences
-- Clearer network boundaries and device classification
+
+# ADR-002: UniFi and VLAN-Based Network Segmentation
+
+## Metadata
+
+| Attribute | Value |
+| --- | --- |
+| Status | Accepted |
+| Category | Networking and Security |
+| Implementation | Deployed |
+| Documented | 2026-12-15 |
+
+## Context
+
+The homelab hosts infrastructure services alongside personal
+endpoints, IoT devices, and guest devices.
+
+A flat network would place these different trust categories
+within the same broadcast domain and make access boundaries
+more difficult to manage.
+
+The network utilizes Ubiquiti UniFi hardware, including a
+Cloud Gateway Fiber, U7 Pro XG access point, and
+Flex Mini 2.5G managed switch.
+
+## Decision Drivers
+
+- Network segmentation and device isolation
+- Centralized network administration
+- Inter-VLAN access control
+- Integration with virtualized infrastructure
+- Wired and wireless network management
+- Future network expansion
+- Maintainability and troubleshooting
+
+## Alternatives
+
+The following alternatives represent a retrospective
+engineering comparison.
+
+| Alternative | Advantages | Disadvantages |
+| --- | --- | --- |
+| Flat LAN | Simple initial configuration | Limited device isolation |
+| Separate physical networks | Physical network separation | Additional hardware and management overhead |
+| VLAN-based segmentation | Logical separation using shared hardware | Requires VLAN and firewall configuration |
+
+## Decision
+
+Implement UniFi-managed VLANs with gateway firewall
+policies to establish logical network boundaries.
+
+Integrate the Proxmox virtualization environment using
+a VLAN-aware Linux network bridge.
+
+## Implementation
+
+| Network | Responsibility | Status |
+| --- | --- | --- |
+| Core | Core network infrastructure | Deployed |
+| Trusted | Trusted endpoints and infrastructure services | Deployed |
+| IoT | Internet-connected devices | Deployed |
+| Guest | Guest network connectivity | Deployed |
+| Surveillance | Dedicated surveillance devices | Planned |
+
+UniFi provides centralized management of routing,
+switching, wireless connectivity, and firewall policies.
+
+VLAN segmentation establishes separate broadcast domains.
+Firewall policies regulate communication between networks.
+
+## Rationale
+
+Logical network segmentation allows shared physical
+infrastructure to support different security requirements.
+
+Centralized network administration simplifies configuration
+management and provides a foundation for future expansion.
+
+Trusted endpoints and infrastructure servers currently
+share a network segment. Additional server isolation
+may be evaluated as requirements evolve.
+
+## Positive Consequences
+
+- Logical separation of device categories
+- Centralized routing and firewall management
 - Reduced unnecessary broadcast-domain membership
-- Centralized management of routing and policy
-- Ability to expand network segments without new physical infrastructure
-Trade-offs and Limitations
-- Incorrect firewall or VLAN configuration can disrupt connectivity
-- Cross-VLAN service discovery may require additional configuration
-- Trusted endpoints and servers currently share a segment
-- Gateway availability affects routed connectivity
-Risks and Mitigations
-Risk	Mitigation	Status
-Unintended inter-VLAN access	Review firewall rules and validate permitted and denied traffic	Validation planned
-Cross-VLAN discovery issues	Investigate multicast discovery and required service flows without broadly opening access	Open: AirPlay reliability
-Configuration loss	Maintain configuration backups and sanitized topology documentation	Backup coverage review planned
-Validation
-UniFi device inventory confirms the gateway, access point and switch are online. Existing project documentation records the Core, Trusted, IoT and Guest networks and VLAN-aware Proxmox bridge. Detailed firewall behavior, VLAN assignments and cross-segment discovery require separate validation. AirPlay reliability remains an open issue.
-Future Considerations
-- Document actual VLAN and firewall policies in the networking section
-- Validate access from each segment and troubleshoot AirPlay
-- Evaluate a dedicated infrastructure VLAN and planned Surveillance network
-References
-- UniFi Help Center
+- Improved network organization
+- Integration with virtualized workloads
+- Expansion without requiring separate physical networks
+
+## Trade-offs and Limitations
+
+- VLAN configuration increases network complexity.
+- Firewall policies require ongoing validation.
+- Cross-VLAN service discovery may require additional configuration.
+- Trusted endpoints and servers currently share a segment.
+- Gateway availability affects routed connectivity.
+
+## Risks and Mitigations
+
+| Risk | Mitigation | Status |
+| --- | --- | --- |
+| Unintended inter-VLAN communication | Review firewall policies and validate access | Validation planned |
+| Service discovery failures | Investigate multicast and required service flows | In progress |
+| Network configuration loss | Maintain configuration backups | Coverage review planned |
+| Gateway failure | Document recovery procedures | Planned |
+
+## Validation
+
+UniFi hardware inventory confirms that the gateway,
+access point, and managed switch are online.
+
+Existing infrastructure documentation confirms the
+configured network segments and VLAN-aware Proxmox bridge.
+
+Detailed firewall validation and cross-network connectivity
+testing will be documented separately.
+
+AirPlay reliability across network segments remains
+an open troubleshooting item.
+
+## Future Considerations
+
+- Document detailed network topology.
+- Validate inter-VLAN firewall policies.
+- Resolve cross-VLAN AirPlay reliability issues.
+- Evaluate a dedicated server infrastructure network.
+- Implement the planned Surveillance network.
+- Expand multi-gigabit connectivity.
+
+## References
+
+- [UniFi Documentation](https://help.ui.com/)
 - [Logical Architecture](../logical-architecture.md)
+- [Hardware Inventory](../hardware-inventory.md)
 - [Network Infrastructure](../../networking/)
