@@ -14,7 +14,7 @@ maintainability, and future scalability.
 
 ## High-Level Infrastructure Architecture
 
-![High-Level Infrastructure Architecture](diagrams/infrastructure-overview.svg)
+![High-Level Infrastructure Architecture](diagrams/infrastructure-overview.drawio.svg)
 
 The infrastructure combines segmented networking,
 centralized virtualization, containerized services,
