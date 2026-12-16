@@ -1,75 +1,98 @@
 
-# Virtualization Infrastructure
+# MPNodeX | Homelab Infrastructure
 
 ## Overview
 
-The homelab utilizes Proxmox Virtual Environment (VE) as its primary virtualization platform, supporting both KVM virtual machines and Linux containers (LXC).
+A self-managed homelab environment focused on infrastructure engineering, network architecture, virtualization, security, automation, database administration, and operational reliability.
 
-The environment is designed around workload isolation, resource efficiency, automated startup sequencing, and separation of compute and persistent data storage.
+This project documents the design, implementation, maintenance, and continuous improvement of an environment built to develop practical infrastructure engineering and solutions architecture skills.
 
-## Virtualization Architecture
+## Project Objectives
 
-![Virtualization Architecture](diagrams/virtualization-overview.svg)
+- Design segmented and secure network infrastructure.
+- Implement virtualization and containerized workloads.
+- Separate compute resources from persistent data storage.
+- Establish secure remote access.
+- Develop backup and disaster recovery strategies.
+- Implement infrastructure automation and configuration management.
+- Improve system monitoring and observability.
+- Document architectural decisions and operational procedures.
 
-[View Editable Diagram](diagrams/virtualization-overview.drawio)
+## Technology Stack
 
-## Host Specifications
-
-| Component | Specification |
+| Category | Technologies |
 | --- | --- |
-| Hardware | HP EliteDesk 800 G4 DM |
-| Processor | Intel Core i5-8500 |
-| CPU Cores | 6 |
-| Memory | 16 GB DDR4 |
-| Local Storage | 120 GB SATA SSD |
-| Hypervisor | Proxmox VE |
-| Local Filesystem | ZFS |
-| External Storage | UGREEN NAS via NFS |
-| Networking | VLAN-aware Linux bridge |
+| Virtualization | Proxmox VE, KVM, LXC |
+| Operating Systems | Linux, Debian |
+| Networking | UniFi, VLANs, DNS, TCP/IP |
+| Storage | UGREEN NAS, NFS, ZFS |
+| Containers | Docker, Docker Compose, Portainer |
+| DNS | Pi-hole, Unbound |
+| Reverse Proxy | Nginx Proxy Manager |
+| Remote Access | NetBird, WireGuard |
+| Applications | Jellyfin, Homarr |
+| Automation | Bash, systemd |
+| Documentation | Git, GitHub, Markdown, Draw.io |
 
-## Virtualized Workloads
+## Architecture
 
-| Workload | Type | CPU | Memory | Boot Storage |
-| --- | --- | --- | --- | --- |
-| Pi-hole | LXC | 1 core | 1 GB | 8 GB |
-| NetBird Gateway | VM | 2 vCPU | 2 GB | 12 GB |
-| Web Services | VM | 2 vCPU | 3 GB | 20 GB |
-| Media Server | VM | 3 vCPU | 4 GB | 30 GB |
+The environment uses a single-node Proxmox hypervisor integrated with segmented UniFi networking and centralized NAS storage.
 
-## Technical Documentation
+Dedicated virtual machines and Linux containers provide isolated execution environments for network services, remote access, containerized applications, and media workloads.
 
-| Document | Description |
-| --- | --- |
-| [Proxmox Host](proxmox.md) | Hypervisor configuration and host specifications |
-| [Virtual Machine Design](virtual-machine-design.md) | VM configuration and workload isolation |
-| [LXC Infrastructure](lxc-infrastructure.md) | Lightweight container architecture |
-| [Virtual Networking](virtual-networking.md) | Virtual bridges and VLAN integration |
-| [Host Storage](host-storage.md) | ZFS, local storage, and NFS integration |
-| [Resource Management](resource-management.md) | CPU and memory allocation strategies |
-| [Maintenance and Validation](maintenance-and-validation.md) | Operational checks and maintenance procedures |
-| [Diagrams](diagrams/) | Virtualization architecture diagrams |
+- [Infrastructure Architecture](architecture/)
+- [Network Architecture](networking/)
+- [Virtualization Architecture](virtualization/)
 
-## Design Principles
+## Repository Structure
 
-- Workload isolation through dedicated virtual machines and containers.
-- Efficient allocation of compute resources.
-- Separation of system disks and application data.
-- Automated startup and shutdown sequencing.
-- Centralized network-attached storage.
-- Documented maintenance and recovery procedures.
-- Reproducible infrastructure configurations.
+| Section | Description | Documentation Status |
+| --- | --- | --- |
+| [Architecture](architecture/) | System design and architectural decisions | Complete |
+| [Networking](networking/) | Network topology, segmentation, and traffic management | Complete |
+| [Virtualization](virtualization/) | Proxmox, virtual machines, LXC, and resource management | Complete |
+| [Storage](storage/) | NAS, NFS, and storage architecture | Upcoming |
+| [Containers](containers/) | Docker and application infrastructure | Upcoming |
+| [DNS](dns/) | DNS resolution and network-level filtering | Upcoming |
+| [Security](security/) | Access controls and security architecture | Upcoming |
+| [Automation](automation/) | Service automation and infrastructure-as-code | Upcoming |
+| [Databases](databases/) | Database infrastructure and administration | Planned |
+| [Observability](observability/) | Monitoring, metrics, and alerting | Planned |
+| [Backup and Recovery](backup-and-recovery/) | Backup strategies and disaster recovery | Upcoming |
+| [Troubleshooting](troubleshooting/) | Incident analysis and operational troubleshooting | Upcoming |
+| [Roadmap](roadmap/) | Infrastructure expansion and future improvements | Upcoming |
 
-## Current Limitations
+## Engineering Principles
 
-- Single-node virtualization environment.
-- Limited physical memory capacity.
-- No hypervisor-level high availability.
-- Dependence on external NAS availability for NFS-backed workloads.
+- Defense in depth
+- Network segmentation
+- Workload isolation
+- Separation of compute and storage
+- Least privilege
+- Infrastructure reproducibility
+- Operational reliability
+- Continuous improvement
 
-## Planned Improvements
+## Future Development
 
-- Expand physical memory capacity.
-- Implement centralized infrastructure monitoring.
-- Evaluate Proxmox Backup Server.
-- Introduce infrastructure-as-code and configuration management.
-- Expand virtualization capacity for database and networking labs.
+- Expanded virtualization resources.
+- Dedicated PostgreSQL infrastructure.
+- Terraform and Ansible integration.
+- CI/CD pipelines.
+- Prometheus and Grafana monitoring.
+- Automated infrastructure validation.
+- Enhanced backup and disaster recovery capabilities.
+- Isolated networking and security experimentation environments.
+- Local AI and database-backed knowledge retrieval.
+
+## Security and Privacy
+
+This repository contains sanitized infrastructure documentation.
+
+Sensitive information, including credentials, authentication tokens, public IP addresses, private host addressing, and confidential configuration values, is excluded from public documentation.
+
+## Project Status
+
+Active development and continuous improvement.
+
+This environment serves as a practical platform for infrastructure engineering, systems administration, architectural design, and technical experimentation.
