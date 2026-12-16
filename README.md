@@ -7,7 +7,7 @@ This repository documents the architecture, implementation, engineering decision
 
 ## Infrastructure Overview
 
-![Virtualization Architecture](virtualization/diagrams/virtualization-overview.drawio.svg)
+![Virtualization Architecture](virtualization/diagrams/virtualization-overview.svg)
 
 The environment utilizes Proxmox VE for virtualization, UniFi for segmented networking, and centralized NAS storage for persistent data and workload backups.
 
