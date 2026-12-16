@@ -18,6 +18,7 @@ The objective is to establish repeatable, reviewable, and validated infrastructu
 | Configuration Management Pipelines | Planned |
 | Automated Deployment | Planned |
 | Automated Infrastructure Testing | Planned |
+| Read-Only AI Integration | Planned |
 
 ## CI/CD Objectives
 
@@ -38,7 +39,7 @@ Automated Validation
     |
 Infrastructure Plan
     |
-Review and Approval
+Human Review and Approval
     |
 Controlled Deployment
     |
@@ -65,9 +66,9 @@ Continuous integration will focus on validating infrastructure definitions befor
 
 Continuous delivery will prepare validated infrastructure configuration for controlled deployment.
 
-Initial infrastructure changes should require manual review and approval.
+Infrastructure changes will require appropriate authorization and review.
 
-Fully automated deployment may be evaluated after provisioning, configuration, and recovery procedures have been validated.
+Deployment operations will be performed through controlled automation workflows rather than autonomous AI agents.
 
 ## Deployment Stages
 
@@ -81,6 +82,65 @@ Fully automated deployment may be evaluated after provisioning, configuration, a
 | Verify | Confirm infrastructure and application health |
 | Document | Record deployment results |
 
+## AI Usage and Governance
+
+Artificial intelligence is intended to function as a read-only informational and analytical tool within the homelab.
+
+AI systems will not be granted autonomous permission to modify infrastructure, databases, application configurations, or deployment environments.
+
+### Permitted AI Capabilities
+
+- Read authorized infrastructure documentation.
+- Retrieve approved database information.
+- Analyze system logs and monitoring data.
+- Summarize infrastructure health.
+- Assist with troubleshooting and incident analysis.
+- Generate recommendations for human review.
+- Assist with drafting configuration examples and documentation.
+
+### Restricted AI Capabilities
+
+- Executing database INSERT, UPDATE, DELETE, or other data modification operations.
+- Creating, modifying, or dropping database objects.
+- Modifying infrastructure configuration directly.
+- Executing infrastructure deployments.
+- Automatically applying remediation changes.
+- Modifying security permissions.
+- Writing directly to source control repositories.
+- Accessing privileged credentials unnecessarily.
+
+## AI Access Architecture
+
+Authorized Information Sources
+    |
+Restricted Read-Only Access
+    |
+AI Retrieval and Analysis
+    |
+Recommendations
+    |
+Human Review and Approval
+    |
+Separate Authorized Change Process
+
+AI-generated recommendations do not constitute authorization to execute changes.
+
+## AI Security Controls
+
+The planned AI integration will utilize appropriate technical access restrictions rather than relying exclusively on prompt instructions.
+
+Planned controls include:
+
+- Dedicated read-only database identities.
+- Restricted API and MCP tool permissions.
+- Least-privilege information access.
+- Separation of AI credentials from deployment credentials.
+- Auditable information retrieval.
+- Human authorization for infrastructure changes.
+- No direct AI access to privileged execution interfaces.
+
+Read-only integration controls will require validation before AI systems are connected to infrastructure resources.
+
 ## Platform Evaluation
 
 | Platform | Intended Evaluation |
@@ -88,23 +148,21 @@ Fully automated deployment may be evaluated after provisioning, configuration, a
 | GitHub Actions | Repository-integrated validation and workflow automation |
 | Azure DevOps | Infrastructure pipeline and deployment management |
 
-The initial CI/CD platform will be selected based on infrastructure requirements, available integrations, and security considerations.
-
 Neither platform is currently deployed as an automated homelab provisioning pipeline.
 
 ## Security Considerations
 
-- Protect pipeline credentials and authentication tokens.
+- Protect pipeline credentials.
 - Restrict infrastructure automation permissions.
 - Review infrastructure plans before deployment.
 - Prevent sensitive state and configuration from entering public repositories.
 - Restrict access to self-hosted execution environments.
-- Avoid exposing internal infrastructure directly to public pipeline runners.
-- Maintain separation between validation and deployment permissions.
+- Separate validation and deployment permissions.
+- Maintain separation between AI information access and infrastructure execution.
 
 ## Initial Implementation Project
 
-The initial pipeline will target a disposable infrastructure workload rather than existing critical services.
+The initial pipeline will target a disposable infrastructure workload.
 
 Planned milestones include:
 
@@ -125,10 +183,11 @@ Planned milestones include:
 - Infrastructure rollback procedures.
 - Reusable pipeline templates.
 - Integration with centralized monitoring.
-- Automated deployment documentation.
+- Read-only AI-assisted infrastructure analysis.
+- Auditable AI information retrieval.
 
 ## Current Limitations
 
-The homelab does not currently utilize an implemented infrastructure CI/CD pipeline.
+The homelab does not currently utilize an implemented infrastructure CI/CD pipeline or an integrated AI database agent.
 
 Existing infrastructure remains managed through manual configuration, Docker Compose, and targeted systemd automation.
