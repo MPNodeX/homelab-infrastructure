@@ -1,98 +1,122 @@
 
 # MPNodeX | Homelab Infrastructure
 
-## Overview
+A self-managed infrastructure engineering environment focused on virtualization, network architecture, security, automation, operational reliability, and database engineering.
 
-A self-managed homelab environment focused on infrastructure engineering, network architecture, virtualization, security, automation, database administration, and operational reliability.
+This repository documents the architecture, implementation, engineering decisions, operational procedures, and continuous improvement of a practical homelab environment.
 
-This project documents the design, implementation, maintenance, and continuous improvement of an environment built to develop practical infrastructure engineering and solutions architecture skills.
+## Infrastructure Overview
 
-## Project Objectives
+![Virtualization Architecture](virtualization/diagrams/virtualization-overview.drawio.svg)
 
-- Design segmented and secure network infrastructure.
-- Implement virtualization and containerized workloads.
-- Separate compute resources from persistent data storage.
-- Establish secure remote access.
-- Develop backup and disaster recovery strategies.
-- Implement infrastructure automation and configuration management.
-- Improve system monitoring and observability.
-- Document architectural decisions and operational procedures.
+The environment utilizes Proxmox VE for virtualization, UniFi for segmented networking, and centralized NAS storage for persistent data and workload backups.
 
-## Technology Stack
+Dedicated virtual machines and Linux containers provide isolated environments for network services, remote access, application hosting, and supporting infrastructure services.
+
+## Core Technical Skills
+
+- Infrastructure engineering and architecture
+- Linux system administration
+- Proxmox virtualization and Linux containers
+- Network segmentation and VLAN management
+- DNS infrastructure and recursive resolution
+- Docker and Docker Compose
+- Network-attached storage and NFS
+- Firewall policies and secure remote access
+- Bash and systemd automation
+- Infrastructure troubleshooting and recovery
+- Database administration and architecture
+- Infrastructure documentation and change management
+
+## Implemented Technology Stack
 
 | Category | Technologies |
 | --- | --- |
 | Virtualization | Proxmox VE, KVM, LXC |
 | Operating Systems | Linux, Debian |
-| Networking | UniFi, VLANs, DNS, TCP/IP |
+| Networking | UniFi, VLANs, TCP/IP |
 | Storage | UGREEN NAS, NFS, ZFS |
 | Containers | Docker, Docker Compose, Portainer |
 | DNS | Pi-hole, Unbound |
-| Reverse Proxy | Nginx Proxy Manager |
 | Remote Access | NetBird, WireGuard |
-| Applications | Jellyfin, Homarr |
+| Reverse Proxy | Nginx Proxy Manager |
 | Automation | Bash, systemd |
+| Backup | Proxmox vzdump, Zstandard |
 | Documentation | Git, GitHub, Markdown, Draw.io |
 
-## Architecture
+## Infrastructure Documentation
 
-The environment uses a single-node Proxmox hypervisor integrated with segmented UniFi networking and centralized NAS storage.
+| Section | Description |
+| --- | --- |
+| [Architecture](architecture/) | System design, diagrams, and architectural decision records |
+| [Networking](networking/) | Network topology, segmentation, and connectivity |
+| [Virtualization](virtualization/) | Proxmox, KVM workloads, LXC, and resource management |
+| [Storage](storage/) | NAS, NFS, storage allocation, and dependencies |
+| [Containers](containers/) | Docker architecture and application hosting |
+| [DNS](dns/) | Centralized DNS, filtering, and recursive resolution |
+| [Security](security/) | Network isolation, access control, and remote connectivity |
+| [Automation](automation/) | Startup orchestration, recovery automation, and IaC plans |
+| [Databases](databases/) | Planned PostgreSQL and knowledge retrieval architecture |
+| [Observability](observability/) | Planned monitoring, metrics, logging, and alerting |
+| [Backup and Recovery](backup-and-recovery/) | Backup architecture and disaster recovery procedures |
+| [Troubleshooting](troubleshooting/) | Documented incidents and technical investigations |
+| [Roadmap](roadmap/) | Prioritized infrastructure development projects |
 
-Dedicated virtual machines and Linux containers provide isolated execution environments for network services, remote access, containerized applications, and media workloads.
+## Engineering Case Studies
 
-- [Infrastructure Architecture](architecture/)
-- [Network Architecture](networking/)
-- [Virtualization Architecture](virtualization/)
+Selected operational incidents demonstrate practical troubleshooting and infrastructure improvement.
 
-## Repository Structure
-
-| Section | Description | Documentation Status |
-| --- | --- | --- |
-| [Architecture](architecture/) | System design and architectural decisions | Complete |
-| [Networking](networking/) | Network topology, segmentation, and traffic management | Complete |
-| [Virtualization](virtualization/) | Proxmox, virtual machines, LXC, and resource management | Complete |
-| [Storage](storage/) | NAS, NFS, and storage architecture | Upcoming |
-| [Containers](containers/) | Docker and application infrastructure | Upcoming |
-| [DNS](dns/) | DNS resolution and network-level filtering | Upcoming |
-| [Security](security/) | Access controls and security architecture | Upcoming |
-| [Automation](automation/) | Service automation and infrastructure-as-code | Upcoming |
-| [Databases](databases/) | Database infrastructure and administration | Planned |
-| [Observability](observability/) | Monitoring, metrics, and alerting | Planned |
-| [Backup and Recovery](backup-and-recovery/) | Backup strategies and disaster recovery | Upcoming |
-| [Troubleshooting](troubleshooting/) | Incident analysis and operational troubleshooting | Upcoming |
-| [Roadmap](roadmap/) | Infrastructure expansion and future improvements | Upcoming |
+| Case Study | Engineering Focus |
+| --- | --- |
+| [NFS Startup Failure](troubleshooting/incident-nfs-startup-failure.md) | Storage dependencies, systemd, and automated recovery |
+| [Docker DNS Failure](troubleshooting/incident-docker-dns-failure.md) | Layered diagnostics and container networking |
+| [VLAN Connectivity](troubleshooting/incident-vlan-connectivity.md) | Virtual networking and network segmentation |
+| [AirPlay Connectivity](troubleshooting/incident-airplay-connectivity.md) | Cross-VLAN communication and service discovery |
+| [NetBird Enrollment](troubleshooting/incident-netbird-enrollment.md) | Remote access and routing dependencies |
 
 ## Engineering Principles
 
-- Defense in depth
-- Network segmentation
-- Workload isolation
-- Separation of compute and storage
-- Least privilege
-- Infrastructure reproducibility
-- Operational reliability
-- Continuous improvement
+- Defense in depth and least privilege.
+- Separation of infrastructure responsibilities.
+- Workload and network isolation.
+- Dependency-aware service management.
+- Infrastructure reproducibility.
+- Evidence-based troubleshooting.
+- Controlled configuration changes.
+- Operational reliability and continuous improvement.
 
-## Future Development
+## Active Development
 
-- Expanded virtualization resources.
-- Dedicated PostgreSQL infrastructure.
-- Terraform and Ansible integration.
-- CI/CD pipelines.
-- Prometheus and Grafana monitoring.
-- Automated infrastructure validation.
-- Enhanced backup and disaster recovery capabilities.
-- Isolated networking and security experimentation environments.
-- Local AI and database-backed knowledge retrieval.
+| Project | Status |
+| --- | --- |
+| Infrastructure reliability and recovery testing | In Progress |
+| Physical memory expansion | Planned |
+| Uptime Kuma, Prometheus, and Grafana | Planned |
+| Proxmox Backup Server | Under Evaluation |
+| PostgreSQL infrastructure | Planned |
+| Terraform and Ansible | Planned |
+| Infrastructure CI/CD | Planned |
+| Local AI with PostgreSQL, pgvector, and MCP | Planned |
+| Isolated networking and security labs | Planned |
 
-## Security and Privacy
+See the [Infrastructure Roadmap](roadmap/) for detailed development priorities.
 
-This repository contains sanitized infrastructure documentation.
+## AI Governance
 
-Sensitive information, including credentials, authentication tokens, public IP addresses, private host addressing, and confidential configuration values, is excluded from public documentation.
+Future AI integration will focus on authorized read-only information retrieval, infrastructure analysis, and troubleshooting assistance.
+
+AI systems will not be granted autonomous permissions to modify databases, deploy infrastructure, execute remediation, or alter security configurations.
+
+All infrastructure changes will remain subject to authorized administrative processes.
+
+## Security and Documentation
+
+Public documentation is designed to exclude sensitive credentials, authentication keys, private infrastructure identifiers, and confidential configuration information.
+
+Implemented capabilities are distinguished from proposed architecture and future development projects.
 
 ## Project Status
 
-Active development and continuous improvement.
+Active development.
 
-This environment serves as a practical platform for infrastructure engineering, systems administration, architectural design, and technical experimentation.
+This repository is a living technical record of infrastructure engineering, architecture decisions, operational experience, and ongoing professional development.
