@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="730" viewBox="0 0 1260 730">
+<title>MPNodeX Virtualization Architecture</title>
+<desc>Single-node Proxmox server, three virtual machines, an unprivileged DNS container, VLAN-aware bridge, local ZFS storage, UniFi and NAS dependencies.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="25" y="35" text-anchor="start" font-size="26" font-weight="bold" fill="#0f172a" >MPNodeX | Virtualization Architecture</text>
+<text x="25" y="57" text-anchor="start" font-size="14" font-weight="normal" fill="#475569" >Single-node Proxmox VE | Workload placement and storage dependencies</text>
+<rect x="25" y="80" width="915" height="580" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="50" y="106" text-anchor="start" font-size="18" font-weight="bold" fill="#0f172a" >HP EliteDesk 800 G4 DM</text>
+<text x="50" y="128" text-anchor="start" font-size="14" font-weight="normal" fill="#475569" >6 physical cores | 16 GiB DDR4 | 120 GB SATA SSD</text>
+<polyline points="482.5,198 482.5,228" stroke="#64748b" stroke-width="2" fill="none"/>
+<polyline points="152.5,288 152.5,335" stroke="#64748b" stroke-width="2" fill="none"/>
+<polyline points="152.5,475 152.5,535" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<polyline points="372.5,288 372.5,335" stroke="#64748b" stroke-width="2" fill="none"/>
+<polyline points="372.5,475 372.5,535" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<polyline points="592.5,288 592.5,335" stroke="#64748b" stroke-width="2" fill="none"/>
+<polyline points="592.5,475 592.5,535" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<polyline points="812.5,288 812.5,335" stroke="#64748b" stroke-width="2" fill="none"/>
+<polyline points="812.5,475 812.5,535" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<polyline points="915,258 980,258" stroke="#64748b" stroke-width="2" fill="none"/>
+<polyline points="915,407 980,407" stroke="#0f766e" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<polyline points="915,577 1107.5,577 1107.5,485" stroke="#0f766e" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<rect x="50" y="151" width="865" height="47" rx="10" fill="#fff4ed" stroke="#c2410c" stroke-width="2"/>
+<text x="482.5" y="170.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >Proxmox VE</text>
+<text x="482.5" y="191.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >KVM / QEMU and LXC management</text>
+<rect x="50" y="228" width="865" height="60" rx="10" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+<text x="482.5" y="254.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >VLAN-aware Linux bridge | vmbr0</text>
+<text x="482.5" y="275.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Physical interface: nic0   |   VLAN range: 2–4094</text>
+<rect x="50" y="335" width="205" height="140" rx="10" fill="#edf9f1" stroke="#15803d" stroke-width="2"/>
+<text x="152.5" y="370.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >DNS Services</text>
+<text x="152.5" y="391.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Unprivileged Debian LXC</text>
+<text x="152.5" y="411.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Pi-hole + Unbound</text>
+<text x="152.5" y="431.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >1 core | 1 GiB RAM</text>
+<text x="152.5" y="451.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >8 GiB root filesystem</text>
+<rect x="270" y="335" width="205" height="140" rx="10" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+<text x="372.5" y="370.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >NetBird Gateway</text>
+<text x="372.5" y="391.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >KVM virtual machine</text>
+<text x="372.5" y="411.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >NetBird / WireGuard</text>
+<text x="372.5" y="431.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >2 vCPU | 2 GiB RAM</text>
+<text x="372.5" y="451.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >12 GiB boot disk</text>
+<rect x="490" y="335" width="205" height="140" rx="10" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+<text x="592.5" y="370.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >Web Services</text>
+<text x="592.5" y="391.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >KVM virtual machine</text>
+<text x="592.5" y="411.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#475569" >Nginx Proxy Manager + Homarr</text>
+<text x="592.5" y="431.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >2 vCPU | 3 GiB RAM</text>
+<text x="592.5" y="451.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >20 GiB boot disk</text>
+<rect x="710" y="335" width="205" height="140" rx="10" fill="#eef5ff" stroke="#2563eb" stroke-width="2"/>
+<text x="812.5" y="370.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >Media Server</text>
+<text x="812.5" y="391.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >KVM virtual machine</text>
+<text x="812.5" y="411.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Docker / YAMS / Jellyfin</text>
+<text x="812.5" y="431.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >3 vCPU | 4 GiB RAM</text>
+<text x="812.5" y="451.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >30 GiB boot disk</text>
+<rect x="50" y="535" width="865" height="89" rx="10" fill="#eff8f7" stroke="#0f766e" stroke-width="2"/>
+<text x="482.5" y="566.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >Local storage</text>
+<text x="482.5" y="587.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >ZFS rpool + local directory storage</text>
+<text x="482.5" y="605.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >109 GiB reported ZFS capacity | 33.4 GiB allocated</text>
+<rect x="980" y="228" width="255" height="60" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="1107.5" y="254.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >UniFi Cloud Gateway Fiber</text>
+<text x="1107.5" y="275.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Physical network connectivity</text>
+<rect x="980" y="365" width="255" height="120" rx="10" fill="#eff8f7" stroke="#0f766e" stroke-width="2"/>
+<text x="1107.5" y="403.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" >UGREEN NAS</text>
+<text x="1107.5" y="424.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Centralized persistent data</text>
+<text x="1107.5" y="442.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >Media storage and backups</text>
+<text x="1107.5" y="460.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#475569" >NFS shares</text>
+<text x="947.5" y="248" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155" stroke="#ffffff" stroke-width="4" paint-order="stroke">1 GbE</text>
+<text x="947.5" y="396" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155" stroke="#ffffff" stroke-width="4" paint-order="stroke">NFS media</text>
+<text x="1107.5" y="566" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155" stroke="#ffffff" stroke-width="4" paint-order="stroke">NFS backups</text>
+<text x="25" y="690" text-anchor="start" font-size="13" font-weight="normal" fill="#475569" >Solid lines: host/network relationships</text>
+<line x1="405" y1="686" x2="443" y2="686" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="452" y="690" text-anchor="start" font-size="13" font-weight="normal" fill="#475569" >Dashed green: logical NFS dependencies (not direct cables)</text>
+</g></svg>
