@@ -86,6 +86,18 @@ Infrastructure Administrator
 7. Establish visualization dashboards.
 8. Expand monitoring to future database workloads.
 
+### NetBird Reliability Monitoring
+
+- [ ] Monitor NetBird Management connectivity.
+- [ ] Monitor NetBird Signal connectivity.
+- [ ] Monitor relay availability.
+- [ ] Monitor Pi-hole DNS response time and query failures.
+- [ ] Collect NetBird logs through centralized logging.
+- [ ] Correlate VPN failures with UniFi WAN connectivity events.
+- [ ] Implement controlled recovery for sustained disconnections.
+- [ ] Apply restart limits and maintenance-mode safeguards.
+- [ ] Validate remote access from an independent external network.
+
 ## Design Considerations
 
 Monitoring components will be introduced incrementally to limit unnecessary resource consumption.
